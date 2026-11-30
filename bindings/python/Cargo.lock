@@ -3105,7 +3105,7 @@ dependencies = [
 
 [[package]]
 name = "marina"
-version = "0.6.0"
+version = "0.6.1"
 dependencies = [
  "anyhow",
  "arboard",
@@ -3135,7 +3135,7 @@ dependencies = [
 
 [[package]]
 name = "marina-python"
-version = "0.6.0"
+version = "0.6.1"
 dependencies = [
  "marina",
  "pyo3",
