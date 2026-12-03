@@ -8,12 +8,26 @@ use marina::registry::driver::{PushMeta, RegistryDriver};
 use marina::registry::folder::FolderRegistry;
 use marina::registry::minot::block_store::CacheMode;
 use marina::registry::minot::{MinotRegistry, StatResult};
-use marina::server::{ServeOptions, serve};
+use marina::server::{ServeOptions, serve_with_ready};
 use marina::storage::config::{RegistryConfig, RegistryDownloadMode};
 use marina::{AccessMode, DatasetAccess};
 
 /// Local-only Minot uses one fixed endpoint, so these must not overlap.
 static COORDINATOR_PORT: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
+
+/// Runs every server, so the coordinator the first one starts lives as long as
+/// the test process.
+///
+/// A coordinator on a test's own runtime stops when that test ends. Its router
+/// closes in the background, and the next test's coordinator then joins the
+/// closing router as a client and fails to connect.
+static SERVERS: std::sync::LazyLock<tokio::runtime::Runtime> = std::sync::LazyLock::new(|| {
+    tokio::runtime::Builder::new_multi_thread()
+        .worker_threads(4)
+        .enable_all()
+        .build()
+        .expect("the server runtime should start")
+});
 
 fn unique(prefix: &str) -> String {
     format!(
@@ -26,17 +40,6 @@ fn unique(prefix: &str) -> String {
     )
 }
 
-async fn wait_until(limit: Duration, mut condition: impl FnMut() -> bool) -> bool {
-    let deadline = tokio::time::Instant::now() + limit;
-    while tokio::time::Instant::now() < deadline {
-        if condition() {
-            return true;
-        }
-        tokio::time::sleep(Duration::from_millis(50)).await;
-    }
-    condition()
-}
-
 /// Start a coordinator inside this process and serve `driver` on it.
 ///
 /// Returns once the server is answering, so a test never races startup.
@@ -44,20 +47,15 @@ async fn start_server(driver: Arc<dyn RegistryDriver>, exposed_as: &str) {
     mt_sea::network::set_local_only(true);
     let mut options = ServeOptions::new(exposed_as.to_string());
     options.local_only = true;
-    tokio::spawn(async move {
-        if let Err(error) = serve(driver, options).await {
+    let (ready_tx, ready_rx) = tokio::sync::oneshot::channel();
+    SERVERS.spawn(async move {
+        if let Err(error) = serve_with_ready(driver, options, Some(ready_tx)).await {
             eprintln!("serve ended: {error}");
         }
     });
-    // The server brings up its own coordinator, so wait for the endpoint.
-    assert!(
-        wait_until(
-            Duration::from_secs(30),
-            mt_sea::network::local_router_is_running
-        )
-        .await,
-        "the served coordinator should come up"
-    );
+    ready_rx
+        .await
+        .expect("the server should start answering requests");
 }
 
 /// A tunnel that cannot be established must fail quickly and say why.

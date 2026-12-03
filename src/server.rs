@@ -78,6 +78,16 @@ impl ServeOptions {
 
 /// Serve `driver` until the process is stopped.
 pub async fn serve(driver: Arc<dyn RegistryDriver>, options: ServeOptions) -> Result<()> {
+    serve_with_ready(driver, options, None).await
+}
+
+/// Serve `driver` until the process is stopped, and send on `ready` once the
+/// server answers requests.
+pub async fn serve_with_ready(
+    driver: Arc<dyn RegistryDriver>,
+    options: ServeOptions,
+    ready: Option<tokio::sync::oneshot::Sender<()>>,
+) -> Result<()> {
     if options.local_only {
         mt_sea::network::set_local_only(true);
     } else {
@@ -183,6 +193,12 @@ pub async fn serve(driver: Arc<dyn RegistryDriver>, options: ServeOptions) -> Re
     // write, and commit requests one at a time and awaits each, so no two
     // mutating requests are ever in flight together, and `write_lock` still
     // keeps two *different* clients off one tag.
+    // The service is declared, so requests sent from now on are queued for
+    // the handler below.
+    if let Some(ready) = ready {
+        let _ = ready.send(());
+    }
+
     ServiceServer::start_concurrent(
         server,
         Arc::new(move |request| {
