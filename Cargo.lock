@@ -2563,7 +2563,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2285ddfe3054097ef4b2fe909ef8c3bcd1ea52a8f0d274416caebeef39f04a65"
 dependencies = [
  "io-lifetimes",
- "windows-sys 0.52.0",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
@@ -3051,7 +3051,7 @@ dependencies = [
 
 [[package]]
 name = "marina"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "anyhow",
  "arboard",
@@ -3264,9 +3264,9 @@ dependencies = [
 
 [[package]]
 name = "mt_coord"
-version = "0.16.0"
+version = "0.17.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d76b531150e5ba1906c7e00b3ce9fde0a7d09e47f4d54f3b81eb99993df8c8fb"
+checksum = "11c513a15b2511e71e2e17f61a9f64bf9ba27790d1403265e8741c58bb783792"
 dependencies = [
  "anyhow",
  "fs2",
@@ -3280,9 +3280,9 @@ dependencies = [
 
 [[package]]
 name = "mt_dataset"
-version = "0.16.0"
+version = "0.17.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f13c3cd7f6f781e06b25085ea371e03ef5b029c6442fbaf1a9573503cf536b9d"
+checksum = "5c48f35d901a109f174834d14e15d46684344bf762cc5ab08d5b119f3986f6b8"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -3325,9 +3325,9 @@ dependencies = [
 
 [[package]]
 name = "mt_flow"
-version = "0.16.0"
+version = "0.17.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "589d07924dba7c3f65bee4252c49716fd59651c820d2e68306fb05ce56b45381"
+checksum = "f08046ea8cf10234d1807761361838b1c547e034ee0462d058dfd5fbe23ecd5d"
 dependencies = [
  "anyhow",
  "log",
@@ -3340,9 +3340,9 @@ dependencies = [
 
 [[package]]
 name = "mt_log"
-version = "0.16.0"
+version = "0.17.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "274e9d810f4eb7fc39e0ff61eaf32b0c13310643b3355d5ba2e8e128a902d37a"
+checksum = "d6be83ee79384b0a26eccbd3b86cf1a0aaec386e06931c7bbd505eb6ba22862e"
 dependencies = [
  "env_logger",
  "log",
@@ -3351,9 +3351,9 @@ dependencies = [
 
 [[package]]
 name = "mt_net"
-version = "0.16.0"
+version = "0.17.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "213079aa8b7e1f729df17d30dc1b487b6c1102f960b16f241bbb1178b6b1ca1b"
+checksum = "681cd1d3a23aa6634e9d3647dad4083112f49720b83969e0f10075de4016cc1e"
 dependencies = [
  "anyhow",
  "rkyv",
@@ -3363,9 +3363,9 @@ dependencies = [
 
 [[package]]
 name = "mt_pubsub"
-version = "0.16.0"
+version = "0.17.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b0481721bd99d3da45d7929bfdf1f4157ae3d3842cdfb09a11f7932024af770f"
+checksum = "d06f94d78fea4c20a31ca9c77434978144805ce1eac62edff8d26c1160971654"
 dependencies = [
  "anyhow",
  "bytes",
@@ -3388,9 +3388,9 @@ dependencies = [
 
 [[package]]
 name = "mt_scope"
-version = "0.16.0"
+version = "0.17.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3d45187c40cd8ca7d9abc0eb91243773cc1d4c252cb44add593f1e97528008c2"
+checksum = "78e58ae25e6b2a5d5e46486fc90957d17316012f140a8d55e4f39a483bcf0bae"
 dependencies = [
  "anyhow",
  "env_logger",
@@ -3403,9 +3403,9 @@ dependencies = [
 
 [[package]]
 name = "mt_sea"
-version = "0.16.0"
+version = "0.17.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a8cacd8c968b6677ca227a75d9dde57759b1635e47dc02d40d07fac48d0238d5"
+checksum = "a3b33c836b0d05c016731d94274d6214321436ff218ba46e6065df528ecdf6c5"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -3424,9 +3424,9 @@ dependencies = [
 
 [[package]]
 name = "mt_service"
-version = "0.16.0"
+version = "0.17.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a08b94556a338918caa468209f8ce04c26e5add3ea0aa315176c9adc5bc7a894"
+checksum = "f83bff28afabb0a3897556fed1a38a8eb1e80d77f8ce173631fd72998cf5cf62"
 dependencies = [
  "anyhow",
  "log",
