@@ -621,13 +621,19 @@ jobs:
             git clone ssh://aur@aur.archlinux.org/marina-bin.git marina-bin
             cp packaging/arch-bin/PKGBUILD marina-bin/
             cd marina-bin
+            VERSION="$(sed -n 's/^version = "\(.*\)"/\1/p' ../Cargo.toml | head -1)"
+            sed -i -e "s/^pkgver=.*/pkgver=${VERSION}/" PKGBUILD
 
             # makepkg will now run successfully
             makepkg --printsrcinfo > .SRCINFO
 
             git add -f .SRCINFO PKGBUILD
-            git commit -m "Update package from $FORGEJO_REPOSITORY@$FORGEJO_SHA"
-            git push origin
+            if git diff --cached --quiet; then
+              echo "AUR already up to date"
+            else
+              git commit -m "Update package from $FORGEJO_REPOSITORY@$FORGEJO_SHA"
+              git push origin
+            fi
           EOF
           shred -u /home/build/.ssh/aur_key
 
@@ -671,12 +677,18 @@ jobs:
             git clone ssh://aur@aur.archlinux.org/marina.git marina-src
             cp packaging/arch/PKGBUILD marina-src/
             cd marina-src
+            VERSION="$(sed -n 's/^version = "\(.*\)"/\1/p' ../Cargo.toml | head -1)"
+            sed -i -e "s/^pkgver=.*/pkgver=${VERSION}/" PKGBUILD
 
             makepkg --printsrcinfo > .SRCINFO
 
             git add -f .SRCINFO PKGBUILD
-            git commit -m "Update package from $FORGEJO_REPOSITORY@$FORGEJO_SHA"
-            git push origin
+            if git diff --cached --quiet; then
+              echo "AUR already up to date"
+            else
+              git commit -m "Update package from $FORGEJO_REPOSITORY@$FORGEJO_SHA"
+              git push origin
+            fi
           EOF
           shred -u /home/build/.ssh/aur_key
 
